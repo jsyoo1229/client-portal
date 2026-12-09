@@ -1,11 +1,10 @@
 # Client Portal (MVP development)
+Original landing page retained. Authentication and Paddle sandbox checkout/webhook are adapted from [Paddle Next.js starter kit](https://github.com/PaddleHQ/paddle-nextjs-starter-kit) under Apache-2.0; see licenses/Paddle-Apache-2.0.txt. Project CRUD, email-based client access, updates and private file sharing have been added. No live billing.
 
-This branch preserves the existing landing page. Supabase cookie auth, form components, Paddle checkout and signed webhook processing are adapted from the Apache-2.0 [Paddle Next.js starter kit](https://github.com/PaddleHQ/paddle-nextjs-starter-kit); see licenses/Paddle-Apache-2.0.txt. Existing shadcn/ui and Shadcnblocks components are retained. Owner-only project CRUD is added. Billing is deliberately sandbox-only and disabled by default; no live payment is accepted.
-
-## Setup and validation
-1. Use Node 20+; run npm install to regenerate the lockfile, then npm run build and npx tsc --noEmit. This commit has not been build-tested.
-2. Copy env.example to .env.local and populate the Supabase URL, publishable key and site URL. Never commit secrets.
-3. Apply the SQL migrations to a development Supabase project. Configure Site URL and allow /auth/callback; enable email confirmation and set up custom SMTP before public registration.
-4. Test two different users: create/update/delete own projects, deny access to the other user's UUID, sign out and revisit the protected route. Then test fresh and expired email links.
-5. For billing, create a Paddle sandbox account and sandbox recurring price, configure the webhook /api/webhook (customer.created/updated, subscription.created/updated), set sandbox credentials and only then enable BILLING_SANDBOX_ENABLED in a test deployment. Verify a test transaction, webhook retry and cross-user isolation. The imported starter records subscription events; secure user-ID entitlement mapping and handling canceled subscriptions are NOT implemented. No live activation or pricing is authorized.
-6. Client membership, private file uploads, updates, production entitlement enforcement and deployment are incomplete. Do not publish to production until verified.
+## Run and test
+1. Node 20+; npm install (regenerates lockfile), npx tsc --noEmit, npm run build, npm run dev. Not yet build-tested.
+2. Copy env.example to .env.local. Set the Supabase URL, publishable key, and site URL. Never commit keys.
+3. Apply migrations in order in a separate Supabase development project; verify bucket grants/RLS. Configure email confirmation, Site URL, and allow /auth/callback. Set custom SMTP for public registration.
+4. Verify owner and invited client in two separate browsers: unauthorized access blocked, client read-only, remove membership and retest, verify files require authorization and signed URLs expire, test malformed inputs and sign out. File list is limited to 100; remove files before project deletion. Owner manually shares the project URL; invitation emails not yet implemented.
+5. Paddle billing remains sandbox-only and disabled by default. Create a sandbox recurring price, configure /api/webhook for customer.created/updated and subscription.created/updated, set sandbox keys, then enable BILLING_SANDBOX_ENABLED in a test deployment. Check event retries, signature verification and no cross-user access. Secure subscription-to-user mapping, cancellation handling, billing portal and plan entitlement enforcement are not implemented; do not accept real money.
+6. Vercel preview deploy after successful build. Production only after full security and functional testing.
