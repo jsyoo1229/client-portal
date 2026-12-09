@@ -40,7 +40,7 @@ create policy owner_write_updates on public.portal_updates for insert to authent
 create policy owner_delete_updates on public.portal_updates for delete to authenticated using (public.portal_owns_project(project_id));
 
 insert into storage.buckets (id,name,public,file_size_limit,allowed_mime_types)
-values ('portal-private','portal-private',false,10485760,array['application/pdf','image/png','image/jpeg','text/plain','text/csv','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','application/vnd.openxmlformats-officedocument.wordprocessingml.document'])
+values ('portal-private','portal-private',false,4194304,array['application/pdf','image/png','image/jpeg','text/plain','text/csv','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','application/vnd.openxmlformats-officedocument.wordprocessingml.document'])
 on conflict(id) do nothing;
 -- Compare the first path segment to an existing UUID rather than casting arbitrary input.
 create policy portal_storage_read on storage.objects for select to authenticated using (

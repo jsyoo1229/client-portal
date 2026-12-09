@@ -26,7 +26,7 @@ export async function addUpdate(f:FormData){
 }
 export async function uploadFile(f:FormData){
  const {s,id}=await owner(f);const file=f.get('file');
- if(!(file instanceof File)||file.size<1||file.size>10*1024*1024)throw new Error('File must be 10 MB or smaller');
+ if(!(file instanceof File)||file.size<1||file.size>4*1024*1024)throw new Error('File must be 4 MB or smaller');
  const types=['application/pdf','image/png','image/jpeg','text/plain','text/csv','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
  if(!types.includes(file.type))throw new Error('Unsupported file type');
  const name=file.name.replace(/[^a-zA-Z0-9_.-]/g,'_').slice(0,120)||'file';const path=id+'/'+crypto.randomUUID()+'-'+name;
