@@ -1,0 +1,3 @@
+import { LoginForm } from '@/components/authentication/login-form';
+import { Card } from '@/components/ui/card';
+export default async function LoginPage({searchParams}:{searchParams:Promise<{error?:string;error_code?:string}>}){const p=await searchParams;const message=p.error==='otp_expired'||p.error_code==='otp_expired'?'Confirmation link is expired or already used.':p.error?'Unable to verify the link. Please log in if already confirmed.':undefined;return <main className="min-h-svh grid place-items-center p-6"><Card className="w-full max-w-md"><LoginForm initialMessage={message}/></Card></main>}
